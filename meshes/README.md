@@ -17,4 +17,4 @@ All meshes are 2D Gmsh files with quadrilateral elements of second-order geometr
 - **TMR set-up:** the TMR meshes use NASA TMR's unit Reynolds number (Re = 2e5 per metre).
 - **Experiment set-up:** the `_exp` meshes are the same geometry at the experiment's lengths (Re ≈ 3.6e5 per metre). Each case README names its mesh.
 - **Restart cases:** these read the mesh from their `restart.CFmesh`, which already holds the geometry and the solution. Only the P0 case reads a Gmsh file directly.
-- **Cone meshes:** other boundary tags: `inflow`, `plate` (the cone surface), `outer`, `outlet`. `meshes/kimmel_cone/make_cone_mesh.py` makes both; the DiCristina mesh with `CONE_DEG=8` (see `testcases/gamma_alpha_cones/dicristina_cone/README.md`).
+- **Cone meshes:** other boundary tags: `inflow`, `plate` (the cone surface), `outer`, `outlet`. The DiCristina mesh has the same cell layout and numbering as the Kimmel mesh.

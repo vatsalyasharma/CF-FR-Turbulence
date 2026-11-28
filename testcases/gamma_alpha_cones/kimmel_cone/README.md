@@ -1,6 +1,6 @@
 # Kimmel cone: 7°, M 7.93, Tu sweep
 
-- Mesh: `meshes/kimmel_cone/kimmel_cone_q2_tip.msh` (7,560 Q2 cells, refined at the tip; made by `meshes/kimmel_cone/make_cone_mesh.py`).
+- Mesh: `meshes/kimmel_cone/kimmel_cone_q2_tip.msh` (7,560 Q2 cells, refined at the tip).
 - `start_solution.CFmesh`: a settled P1 solution at Tu 1.0 % with the same settings. Every case starts from it.
 - Cases: `Tu100`, `Tu075`, `Tu050`, `Tu025` (Tu 1.0, 0.75, 0.5 and 0.25 %), 3000 steps each.
 - `Tu075` was run in two stages: 3000 steps from `start_solution.CFmesh`, then another 3000 steps from the result of the first stage (copied to `restart.CFmesh`). Its `reference_wall.dat` is the end of the second stage.

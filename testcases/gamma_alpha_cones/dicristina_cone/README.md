@@ -1,6 +1,6 @@
 # DiCristina cone: 8°, M 10.2, AoA 0, Tu sweep
 
-- Mesh: `meshes/dicristina_cone/dicristina_cone_q2_tip.msh` (7,560 Q2 cells; the Kimmel mesh made at 8° with the same cell layout: `CONE_DEG=8 OUTER_DEG=14 X_END=1.0 python3 make_cone_mesh.py 120 56 3.0e-3 3.0e-5 dicristina_cone_q2_tip 3e-4 10`).
+- Mesh: `meshes/dicristina_cone/dicristina_cone_q2_tip.msh` (7,560 Q2 cells; the Kimmel mesh at 8°, with the same cell layout and numbering).
 - `start_solution.CFmesh`: the settled Kimmel Tu 1.0 % solution mapped onto this mesh (same node numbering) and scaled to these conditions (pressure, temperature, velocity and turbulence by the ratios of the free-stream and wall values). Every case starts from it.
 - Cases, 6000 steps each:
 
