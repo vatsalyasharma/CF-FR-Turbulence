@@ -76,6 +76,7 @@ void GammaAlpha2DSourceTerm::defineConfigOptions(Config::OptionList& options)
  options.addConfigOption< bool >("EGammaImplicitDiagonal","ModelVersion 2025: in the numerical source Jacobian only (residual unchanged), add to the gamma equation the upwind diagonal -rho |w_E|/dn of the E_gamma advection (dn: solution-point spacing along the wall normal), so the explicit gradient-dependent E_gamma terms do not limit the CFL number. Default false.");
  options.addConfigOption< bool >("KarschSpotGrowth","ModelVersion 2025: spot growth factor f_sigma of Karsch et al. (paper eqs. 10-16) in place of f_M,n_sigma (eq. 9), in the gamma production and the wall law; the paper uses it for supersonic cases. Needs KarschWallTemperature. Default false.");
  options.addConfigOption< CFreal >("KarschWallTemperature","Wall temperature T_w [K] of eq. 16 (isothermal wall) for KarschSpotGrowth.");
+ options.addConfigOption< CFreal >("SpotGrowthScale","Factor on the turbulent spot growth parameter beta = sqrt(n sigma) U rho / mu (thesis eq. 8.12), in the gamma production, its Jacobian and the wall law; Vandenhoeck used 0.25 (beta/4) for the DiCristina cone (thesis section 8.5.1). Default 1.");
  options.addConfigOption< CFreal >("KarschRecoveryFactor","Recovery factor r of eq. 16 for KarschSpotGrowth (default sqrt(0.72)).");
  options.addConfigOption< bool >("SinkPreOnsetOnly","SENSITIVITY OPTION, not in Jacobs et al. 2025: multiply E_gamma by (1 - F_onset) so the sink acts only before onset (requires OnsetFunction). Default false.");
  options.addConfigOption< CFreal >("GammaFloor","ModelVersion 2025: E_gamma fades linearly to zero between GammaFloor + 0.01 and GammaFloor, so the sink cannot push gamma below GammaFloor (the paper keeps gamma >= 0.01). Default 0.");
@@ -207,6 +208,9 @@ GammaAlpha2DSourceTerm::GammaAlpha2DSourceTerm(const std::string& name) :
   m_karschRecoveryFactor = std::sqrt(0.72);
   setParameter("KarschRecoveryFactor",&m_karschRecoveryFactor);
 
+  m_spotGrowthScale = 1.0;
+  setParameter("SpotGrowthScale",&m_spotGrowthScale);
+
   m_gammaFloor = 0.0;
   setParameter("GammaFloor",&m_gammaFloor);
 
@@ -256,6 +260,8 @@ void GammaAlpha2DSourceTerm::setup()
   AUSMPlusUpFluxGammaAlpha2D::eGammaUpwindCoefficient() = m_eGammaUpwind ? 0.25 : 0.25*m_eGammaFaceDissipation;
   if (m_wallLaw && !m_onsetFunction)
     throw Common::BadValueException(FromHere(), "GammaAlpha2DSourceTerm: WallLaw requires OnsetFunction = true");
+  if (!(m_spotGrowthScale > 0.0))
+    throw Common::BadValueException(FromHere(), "GammaAlpha2DSourceTerm: SpotGrowthScale must be > 0");
   if (m_karschSpotGrowth && (m_modelVersion != 2025 || !(m_karschWallTemperature > 0.0)))
     throw Common::BadValueException(FromHere(), "GammaAlpha2DSourceTerm: KarschSpotGrowth requires ModelVersion = 2025 and KarschWallTemperature > 0");
   if (m_eGammaWallSource && (!m_wallLaw || m_modelVersion != 2025 || m_eGammaUpwind || m_eGammaFlux || !m_addDGDA))
@@ -598,7 +604,7 @@ void GammaAlpha2DSourceTerm::marchWallLaw()
     const CFreal tuLoc = getTuInfLocal(reTheta, fs.mach, 2.0);
     const CFreal fMn = m_karschSpotGrowth ? karschSpotFactor(fs.mach, fs.temperature, m_karschWallTemperature, reTheta, kappa, m_karschRecoveryFactor)
                                           : 1.0/std::pow(1.0 + 0.58*std::pow(fs.mach, 0.6), 2.0);
-    beta0[k] = std::sqrt(1.25e-11*std::pow(tuLoc, 1.75)*fMn)*fs.speed*fs.density/muInf;
+    beta0[k] = m_spotGrowthScale*std::sqrt(1.25e-11*std::pow(tuLoc, 1.75)*fMn)*fs.speed*fs.density/muInf;
   }
 
   // the march: 0.01 up to the place where the criterion (margin > 0) is first met, interpolated between the last
@@ -1081,7 +1087,7 @@ void GammaAlpha2DSourceTerm::addSourceTerm(RealVector& resUpdates)
     
     const CFreal nsigma = 1.25e-11*pow(TuInfLocal,7.0/4.0)*fk*fMnsigma;///8.0;
     
-    const CFreal beta = sqrt(nsigma)*uInfLocal*rhoInfLocal/muInfLocal;
+    const CFreal beta = m_spotGrowthScale*sqrt(nsigma)*uInfLocal*rhoInfLocal/muInfLocal;
     
     //const CFreal limGa =  std::min(avGa,0.9999);
     CFreal prodTerm_Ga = fOnset*2.0*fg*(1.0-gaRaw)*sqrt(-log(1.0-avGa))*beta*rho*avV;
@@ -1813,7 +1819,7 @@ void  GammaAlpha2DSourceTerm::getSToStateJacobian(const CFuint iState)
    
   const CFreal nsigma = 1.25e-11*pow(TuInfLocal,7.0/4.0)*fk*fMnsigma;
   
-  const CFreal betaGA = sqrt(nsigma)*uInfLocal*rhoInfLocal/muInfLocal;
+  const CFreal betaGA = m_spotGrowthScale*sqrt(nsigma)*uInfLocal*rhoInfLocal/muInfLocal;
   
   const CFreal gTerm = (1-avGa)*sqrt(-log(1.0-avGa));
   

@@ -24,6 +24,8 @@ COOLFluiD flux reconstruction (FR) solver with RANS turbulence and laminar–tur
 
 The γ-α cases are in `testcases/gamma_alpha`. Their best agreement with the experiment uses LaminarFlowShare = 0.25, a calibrated value that is not in the published model. A case with the model as published (share 1) is included for comparison. See `testcases/README.md`.
 
+γ-α Tu sweeps on two hypersonic sharp cones (Kimmel, M 7.93; DiCristina, M 10.2) are in `testcases/gamma_alpha_cones`.
+
 ## Layout
 
 | Folder | Content |

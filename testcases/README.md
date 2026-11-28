@@ -1,4 +1,4 @@
-# Test cases: ERCOFTAC T3A flat plate
+# Test cases: ERCOFTAC T3A flat plate and hypersonic cones
 
 Each case has its own folder with:
 
@@ -35,6 +35,18 @@ No tuning and no ad hoc change to the published model.
 
 - The experiment's transition is about 2.1e5.
 - LaminarFlowShare = 0.25 is a calibrated value, not part of the published model. The share-1 case shows the model as published.
+
+## SST γ-α, hypersonic sharp cones
+
+Axisymmetric P1 Tu sweeps on two cones; see `gamma_alpha_cones/README.md`. Each cone folder holds one shared `start_solution.CFmesh`, copied to `restart.CFmesh` before a run.
+
+| Folder | Cone | Cases |
+|---|---|---|
+| `gamma_alpha_cones/kimmel_cone` | 7°, M 7.93 | Tu 1.0, 0.75, 0.5, 0.25 % |
+| `gamma_alpha_cones/dicristina_cone` | 8°, M 10.2 | Tu 1.0, 0.75 (also with nσ/4), 0.5, 0.37 % |
+
+- At Tu 1.0 % the Kimmel case matches Kimmel's measured transition.
+- On both cones the model transitions later than in Vandenhoeck's thesis at the same Tu.
 
 ## Notes
 

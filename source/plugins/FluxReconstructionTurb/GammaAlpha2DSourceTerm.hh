@@ -222,6 +222,8 @@ private: // data
   /// wall temperature T_w of eq. 16 [K] (isothermal wall) and the recovery factor r of eq. 16 (default sqrt(0.72))
   CFreal m_karschWallTemperature;
   CFreal m_karschRecoveryFactor;
+  /// factor on the spot growth parameter beta (thesis eq. 8.12; Vandenhoeck section 8.5.1 used 0.25). Default 1
+  CFreal m_spotGrowthScale;
   /// per state local ID (valid while m_onsetCacheStamp equals m_onsetStamp): the wall-law value interpolated along
   /// the wall at the projection of the state
   std::vector<CFreal> m_wallCapCache;
