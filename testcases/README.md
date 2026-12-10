@@ -46,7 +46,7 @@ Axisymmetric P1 Tu sweeps on two cones; see `gamma_alpha_cones/README.md`. Each 
 | `gamma_alpha_cones/dicristina_cone` | 8°, M 10.2 | Tu 1.0, 0.75 (also with β/4), 0.5, 0.37 % |
 
 - At Tu 1.0 % the Kimmel case puts the heat-flux peak where Kimmel's experiment has it (Re_s 4.25e6 against 4.0–4.35e6).
-- On both cones the model transitions later than in Vandenhoeck's thesis at the same Tu: it needs about twice his Tu for the same transition location.
+- On both cones the model transitions later than in Vandenhoeck's thesis at the same Tu: it needs about 2 (Kimmel) to 2.7 (DiCristina) times his Tu for the same transition location.
 - Onset, peak and Reynolds number are defined in `gamma_alpha_cones/README.md`.
 
 ## Notes

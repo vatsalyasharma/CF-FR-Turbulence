@@ -39,5 +39,6 @@ DiCristina's measurements at AoA 0 (rays φ = 0 and 180°), as plotted in Vanden
 ## Comparison
 
 - At Tu 1.0 % this code's onset (3.41e6) lies between the measured minimum and the start of the steep rise, and its peak position is close to the measured one (4.81e6 against 4.9–5.3e6). Its peak St is 12–19 % above the measurements.
-- Vandenhoeck matches the experiment with Tu 0.75 % and β/4. At Tu 0.75 % this code transitions only at the end of the cone, and with β/4 not at all.
-- As on the Kimmel cone, this code transitions much later than Vandenhoeck's results at the same Tu. The run logs show that the onset criterion (τ_w* ≤ α) is met late, so the difference is mostly in the onset, not in the growth after it.
+- At Tu 1.0 % this code gives almost the same onset and peak as Vandenhoeck's Tu 0.37 % curve (3.41e6 / 4.81e6 against 3.50e6 / 4.77e6), which also follows the measured steep rise.
+- Vandenhoeck chose Tu 0.75 % with β/4 to match the experiment. At Tu 0.75 % this code transitions only at the end of the cone, and with β/4 not at all.
+- As on the Kimmel cone, this code transitions much later than Vandenhoeck's results at the same Tu: here it needs about 2.7 times his Tu for the same transition location (about 2 times on the Kimmel cone). The run logs show that the onset criterion (τ_w* ≤ α) is met late, so the difference is mostly in the onset, not in the growth after it.
