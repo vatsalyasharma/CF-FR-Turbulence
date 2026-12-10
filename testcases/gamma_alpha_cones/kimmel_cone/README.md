@@ -7,13 +7,28 @@
 
 ## Result
 
-Transition onset (start of the heat-flux rise), as Re based on free-stream conditions and length along the surface:
+Onset and peak by the rule in `../README.md`, as Re_s (free-stream Reynolds number on the length along the surface):
 
-| Tu | This code (P1) | Vandenhoeck's thesis (FR P3, same model family) |
+| Tu | This code (P1): onset / peak (St at the peak) | Vandenhoeck's thesis (FR P3, Fig. 8.26b): onset / peak |
 |---|---|---|
-| 1.0 % | 3.3e6 (Kimmel's experiment: about 3.3e6) | 1.7e6 |
-| 0.75 % | 5.0e6 | 2.0e6 |
-| 0.5 % | laminar to the end of the cone | 3.0e6 |
+| 1.0 % | 3.13e6 / 4.25e6 (1.57e-3) | 1.61e6 / 2.25e6 |
+| 0.75 % | 4.42e6 / 5.72e6 (1.50e-3) | 1.92e6 / 2.74e6 |
+| 0.5 % | laminar to the end of the cone | 2.91e6 / 3.96e6 |
 | 0.25 % | laminar to the end of the cone | laminar |
 
-At Tu 1.0 % this code matches the experiment. For a given transition location it needs about twice the Tu of Vandenhoeck's results.
+Vandenhoeck's figure also has Tu 0.375 % (4.08e6 / 5.48e6) and 0.625 % (2.30e6 / 3.23e6).
+
+## Experiment
+
+Kimmel's measurements, as plotted in McKeel's thesis (Virginia Tech, 1996, Fig. 4.28) and in Vandenhoeck's thesis (Fig. 8.26b), ±10 %. Re is 6.6e6 per metre of the plotted x, within 1 % of Re_s.
+
+- St stays at the laminar level, with scatter, up to Re ≈ 3.0e6.
+- It rises steeply between 3.2e6 and 4.0e6.
+- It peaks at 1.50–1.56e-3 at Re 4.0–4.35e6, then falls to 1.2–1.5e-3.
+- The free-stream Tu of the tunnel is not known.
+
+## Comparison
+
+- At Tu 1.0 % this code puts the heat-flux peak where the experiment has it: 4.25e6 against 4.0–4.35e6, at about the measured level (1.57e-3 against 1.50–1.56e-3).
+- Vandenhoeck's P3 results agree with the experiment at Tu 0.5 %, the value he chose in his thesis.
+- So for the same transition location this code needs about twice the Tu of Vandenhoeck's results.

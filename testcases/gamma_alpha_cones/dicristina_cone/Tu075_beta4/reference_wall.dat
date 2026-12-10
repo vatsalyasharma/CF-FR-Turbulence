@@ -1,7 +1,7 @@
-TITLE = "DiCristina cone, M 10.2, Re 6.89e6 /m, T_inf 48.4 K, T_w 285 K: Tu 0.75 %, n sigma / 4, wall at the last update (6000)"
+TITLE = "DiCristina cone, M 10.2, Re 6.89e6 /m, T_inf 48.4 K, T_w 285 K: Tu 0.75 %, beta / 4 (SpotGrowthScale 0.25), wall at the last update (6000)"
 # St = |q_w| / (rho_inf U_inf c_p (T0 - T_w)); s = x / cos(cone half-angle) is the length along the surface; Re_s = Re_inf s
 VARIABLES = "x [m]" "r [m]" "s [m]" "Re_s" "St" "q_w [W/m2]" "gamma_wall" "weight"
-ZONE T="Tu 0.75 %, n sigma / 4" I=266 F=POINT
+ZONE T="Tu 0.75 %, beta / 4 (SpotGrowthScale 0.25)" I=266 F=POINT
 6.0294197929e-05 8.4737969047e-06 6.0886743532e-05 4.1950966293e+02 1.3737303342e-01 2.2650140091e+06 1.0000000000e-02 1.4565131217e-04
 2.3181365875e-04 3.2579285096e-05 2.3409182429e-04 1.6128926693e+03 1.8328983603e-02 3.0220927354e+05 1.0000000000e-02 1.5434868783e-04
 3.6374579098e-04 5.1121137083e-05 3.6732052911e-04 2.5308384456e+03 3.0802607358e-02 5.0787505705e+05 1.0000000000e-02 1.6104200738e-04
