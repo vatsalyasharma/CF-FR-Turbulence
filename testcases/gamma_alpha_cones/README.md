@@ -45,4 +45,18 @@ The solver writes `final-iter_*.CFmesh` every 100 steps, `convergence.plt*`, and
 - **Vandenhoeck's curves** (digitised from his thesis figures, about ±1 %): they are smooth, but the digitising adds pixel noise, so their onset is the minimum before the peak, with the leading-edge region left out.
 - **Measured data:** their scatter can put a local minimum well ahead of the transition, so the rule above is not used on them. Their minimum, steep rise and peak are given instead.
 
+## Model version: use 2025
+
+Every case here uses the γ-α model version 2025 (`Source.ModelVersion = 2025`). The 2018 version (Vandenhoeck's thesis formulation) was tested on the same meshes, start solutions and numerics and does not hold a laminar boundary layer on these cones:
+
+| 2018 variant (Kimmel, Tu 1.0 and 0.5 %; DiCristina, Tu 1.0 and 0.37 %) | Result |
+|---|---|
+| As published, with the 2018 wall rule (`GammaThreshold = 0.05`, laminar forced for x ≤ 5 cm) | Transitional right behind x = 5 cm at every Tu; no laminar part left |
+| Wall rule's latch off (`GammaThreshold = 2`, Kimmel only) | Wall γ held at 0.01 along the whole cone, yet turbulent-like heating from the tip at both Tu |
+| γ production gated by the onset test (`OnsetFunction = true`, Kimmel only) | The onset test fires at Tu-dependent places (x = 0.16 m at Tu 1.0 %, 0.30 m at Tu 0.5 %), but the layer still turns turbulent from the tip |
+
+- **Cause:** the 2018 version produces γ everywhere, and its γ sink is capped by γ production (−17 |P_γ|). Where production is small or switched off, the sink vanishes too, and free-stream γ seeps into the laminar layer. The 2025 version switches production off ahead of the onset and has no such cap, so its sink keeps the layer laminar.
+- **Consequence:** in this solver the 2018 version cannot be compared with Vandenhoeck's 2018 results, whose onsets depend on Tu; his code (explicit solver, different diffusion operator) behaves differently. Making 2018 usable here needs a code change to the sink cap.
+- At Tu 1.0 % the 2025 version puts the heat-flux peak where both experiments have it. Vandenhoeck's results reach the same places with 2 (Kimmel) to 2.7 (DiCristina) times lower Tu; the reason for that difference is open.
+
 See the README in each cone's folder for the results and how they compare with Vandenhoeck's results and the experiments.
