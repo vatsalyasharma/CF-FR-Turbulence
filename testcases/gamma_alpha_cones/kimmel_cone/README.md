@@ -32,3 +32,7 @@ Kimmel's measurements, as plotted in McKeel's thesis (Virginia Tech, 1996, Fig. 
 - At Tu 1.0 % this code puts the heat-flux peak where the experiment has it: 4.25e6 against 4.0–4.35e6, at about the measured level (1.57e-3 against 1.50–1.56e-3).
 - Vandenhoeck's P3 results agree with the experiment at Tu 0.5 %, the value he chose in his thesis.
 - So for the same transition location this code needs about twice the Tu of Vandenhoeck's results.
+
+## Start-solution check
+
+The Tu 1.0 % case was also run from a fully laminar start: 1500 steps with the wall forced laminar (`Data.Wall.EnforceLaminar = true`, `Source.WallLawLaminarUntilX = 1e30`), which made the boundary layer laminar along the whole cone, then 3000 steps of the Tu 1.0 % case. The transition re-formed at the same place: onset 3.13e6, peak 4.25e6, wall heat flux within 0.02 % of `Tu100/reference_wall.dat`. The transition point does not depend on the start solution.
