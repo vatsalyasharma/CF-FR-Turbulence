@@ -33,6 +33,17 @@ Kimmel's measurements, as plotted in McKeel's thesis (Virginia Tech, 1996, Fig. 
 - Vandenhoeck's P3 results agree with the experiment at Tu 0.5 %, the value he chose in his thesis.
 - So for the same transition location this code needs about twice the Tu of Vandenhoeck's results.
 
+## P2 with order blending (`Tu100_P2_OB`)
+
+The Tu 1.0 % case at P2: the P1 start solution is upgraded to P2 on reading (`MeshUpgrade`), and the shock is captured by subcell order blending instead of LLAV. Run it like the others (`cp ../start_solution.CFmesh restart.CFmesh`); the reference used 16 ranks and 3000 steps (9.6 h).
+
+- **What makes P2 work on the sharp tip:**
+  - order blending (`UseSubcellBlending = true`, `PreProcessCom = OrderBlending`, sensor on p, S0 3, Kappa 1, VanAlbada subcell finite volumes below Mach 1), with `ConvSolveCom = ConvRHSJacobNS` and `DiffSolveCom = DiffRHSJacobTurb`;
+  - the blended γ-α wall command `ConvBndCorrectionsRHSJacobGAWallSubcellBlending`, registered in `extra_plugins/WallFluxProbeGA.cxx`; without it the solver falls back silently to a generic blended wall;
+  - VCJH `CFactor = 0.0296296` (the spectral-difference value at P2), an α floor of 0.3 α∞ (`PhysicalityEuler2D.MinTurbVars`), at most 50 % change of α per update (`BoundedVars = 7`, `BoundedVarsEtaMax = 0.5`), PCASM with 100 Krylov vectors, CFL from 0.5 to 10, `Wall.WallDist` = the first P2 solution point (3.381e-6 m).
+- **Result:** onset 3.04e6 and peak 4.19e6 (St 1.56e-3), against 3.13e6 / 4.25e6 at P1 (one wall point). Laminar heat flux 0.2-1.3 % below P1, turbulent within 1-3 %. P2 confirms the P1 transition.
+- **Convergence:** the wall heat flux stopped changing from about step 1000 (largest change over the last 250 steps 1.2 %). The residuals do not fall: the step size reaches CFL 10 and is cut back to 1 four times (steps 881, 2047, 2511, 2986); the damped updates sit in the shock layer at x = 0.08-0.11 m, not at the tip or in the transition zone.
+
 ## Start-solution check
 
 The Tu 1.0 % case was also run from a fully laminar start: 1500 steps with the wall forced laminar (`Data.Wall.EnforceLaminar = true`, `Source.WallLawLaminarUntilX = 1e30`), which made the boundary layer laminar along the whole cone, then 3000 steps of the Tu 1.0 % case. The transition re-formed at the same place: onset 3.13e6, peak 4.25e6, wall heat flux within 0.02 % of `Tu100/reference_wall.dat`. The transition point does not depend on the start solution.

@@ -33,7 +33,7 @@ Every case file loads these plugins from `source/extra_plugins/`:
 | Plugin | Role |
 |---|---|
 | `WallFluxProbe` | wall output for γ–Re_θ |
-| `WallFluxProbeGA` | wall output for γ-α |
+| `WallFluxProbeGA` | wall output for γ-α; also registers the γ-α wall commands used with order blending (`ConvBndCorrectionsRHSJacobGAWallSubcellBlending`, `...GAWallBlending`) |
 | `SteadyResidualProbe` | per-equation residual files |
 | `CheckedParSolveSys` | PETSc solve that stops on a failed linear solve |
 

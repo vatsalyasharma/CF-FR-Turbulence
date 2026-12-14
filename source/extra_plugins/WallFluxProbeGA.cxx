@@ -10,6 +10,8 @@
 #include "FluxReconstructionNavierStokes/FluxReconstructionNavierStokes.hh"
 #include "FluxReconstructionTurb/DiffBndCorrectionsRHSJacobFluxReconstructionGammaAlpha.hh"
 #include "FluxReconstructionTurb/GammaAlphaJacobBndGradientComputer.hh"
+#include "FluxReconstructionTurb/GammaAlphaJacobBndGradientComputerBlending.hh"
+#include "FluxReconstructionTurb/GammaAlphaJacobBndGradientComputerSubcellBlending.hh"
 using namespace COOLFluiD;
 using namespace COOLFluiD::Framework;
 using namespace COOLFluiD::FluxReconstructionMethod;
@@ -37,3 +39,8 @@ public:
 };
 MethodCommandProvider<WallFluxProbe<DiffBndCorrectionsRHSJacobFluxReconstructionGammaAlpha>,FluxReconstructionSolverData,FluxReconstructionNavierStokesModule> wja("DiffBndCorrectionsRHSJacobGAWall");
 MethodCommandProvider<GammaAlphaJacobBndGradientComputer,FluxReconstructionSolverData,FluxReconstructionNavierStokesModule> cja("ConvBndCorrectionsRHSJacobGAWall");
+// With UseSubcellBlending (or UseBlending) the solver asks for "ConvBndCorrections" + SpaceRHSJacobCom + "SubcellBlending"
+// (or "Blending"); without these aliases it falls back silently to the generic ConvBndCorrectionsRHS(Subcell)Blending
+// and loses the gamma-alpha wall treatment.
+MethodCommandProvider<GammaAlphaJacobBndGradientComputerSubcellBlending,FluxReconstructionSolverData,FluxReconstructionNavierStokesModule> cjasb("ConvBndCorrectionsRHSJacobGAWallSubcellBlending");
+MethodCommandProvider<GammaAlphaJacobBndGradientComputerBlending,FluxReconstructionSolverData,FluxReconstructionNavierStokesModule> cjab("ConvBndCorrectionsRHSJacobGAWallBlending");
