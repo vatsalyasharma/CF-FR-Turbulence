@@ -42,7 +42,7 @@ Axisymmetric P1 Tu sweeps on two cones; see `gamma_alpha_cones/README.md`. Each 
 
 | Folder | Cone | Cases |
 |---|---|---|
-| `gamma_alpha_cones/kimmel_cone` | 7°, M 7.93 | Tu 1.0, 0.75, 0.5, 0.25 %; Tu 1.0 % also at P2 with order blending |
+| `gamma_alpha_cones/kimmel_cone` | 7°, M 7.93 | Tu 1.0, 0.75, 0.5, 0.25 %; Tu 1.0 % also at P2 and P3 with order blending |
 | `gamma_alpha_cones/dicristina_cone` | 8°, M 10.2 | Tu 1.0, 0.75 (also with β/4), 0.5, 0.37 % |
 
 - At Tu 1.0 % the Kimmel case puts the heat-flux peak where Kimmel's experiment has it (Re_s 4.25e6 against 4.0–4.35e6).
@@ -51,7 +51,7 @@ Axisymmetric P1 Tu sweeps on two cones; see `gamma_alpha_cones/README.md`. Each 
 
 ## Notes
 
-- **Correction function:** every case uses the VCJH correction function with `CFactor = 0`, the DG scheme. Vandenhoeck used the spectral-difference values (about 0.33 at P1 and 0.03 at P2).
+- **Correction function:** every case uses the VCJH correction function with `CFactor = 0`, the DG scheme. Vandenhoeck used the spectral-difference values (about 0.33 at P1 and 0.03 at P2); the order-blending P2 and P3 cone cases use them (0.0296296 and 0.000952381).
 - **Build of the reference runs:**
   - The γ–Re_θ P5 case and the γ-α P2 and Jatayu-grid cases were run with exactly this source.
   - The other references came from earlier builds of the same model code.
